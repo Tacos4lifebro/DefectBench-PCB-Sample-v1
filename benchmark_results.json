@@ -1,0 +1,36 @@
+{
+  "dataset": "DefectBench-PCB-v1",
+  "model": "torchvision Faster R-CNN MobileNetV3-FPN (BSD-3)",
+  "gpu": "Apple M2 Max (Metal MPS)",
+  "test_split": "40 domain-shifted AOI images (altered PCB color, lighting temp, angle, distance)",
+  "honest_disclosure": "Synthetic-to-domain-shifted-synthetic validation benchmark. Real factory holdout calibration is performed during the $490 Custom-Line Pilot.",
+  "license_compliance": "Zero MVTec AD (CC BY-NC-SA excluded), zero Ultralytics YOLO (AGPL excluded). 100% Apache-2.0 / BSD-3.",
+  "baseline": {
+    "run": "baseline_seed_24",
+    "train_images": 24,
+    "epochs": 5,
+    "tp": 20,
+    "fp": 28,
+    "fn": 10,
+    "precision": 0.4167,
+    "recall": 0.6667,
+    "f1": 0.5128,
+    "mean_iou": 0.7216,
+    "train_sec": 20.5
+  },
+  "augmented": {
+    "run": "defectbench_full_160",
+    "train_images": 160,
+    "epochs": 5,
+    "tp": 30,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9677,
+    "recall": 1.0,
+    "f1": 0.9836,
+    "mean_iou": 0.8073,
+    "train_sec": 33.6
+  },
+  "f1_delta": 0.4708,
+  "recall_delta": 0.3333
+}
